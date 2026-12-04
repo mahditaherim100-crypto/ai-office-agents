@@ -269,16 +269,19 @@ def desk_html(ag, status, big=False):
     badge = '<div class="done-badge">✔️</div>' if status == "done" else ""
     typing = '<div class="typing-dots"><span></span><span></span><span></span></div>' if status == "working" else ""
     sub_label = '<div style="font-size:0.72rem; color:#666; margin-top:4px;">میز مدیریت</div>' if ag["id"] == "ceo" else ""
-    return f"""
-    <div class="{css_class}" style="border-color:{color}; width:{width}; height:{height};">
-        {badge}
-        <div class="desk-emoji" style="font-size:{emoji_size};">{ag.get('emoji', '🤖')}</div>
-        <div class="desk-role" style="font-size:{role_size};">{ag['role']}</div>
-        <div class="desk-status status-pill-{status}">{STATUS_LABEL[status]}</div>
-        {typing}
-        {sub_label}
-    </div>
-    """
+    # توجه: این رشته عمداً بدون فاصلهٔ ابتدای خط و بدون خط جدید ساخته می‌شود؛
+    # اگر خط اول با ۴ فاصله یا بیشتر شروع شود، Markdown آن را «بلوک کد» حساب می‌کند
+    # و کل HTML را به‌صورت متن خام (نه صفحه‌آرایی‌شده) نشان می‌دهد، حتی با unsafe_allow_html=True.
+    return (
+        f'<div class="{css_class}" style="border-color:{color}; width:{width}; height:{height};">'
+        f'{badge}'
+        f'<div class="desk-emoji" style="font-size:{emoji_size};">{ag.get("emoji", "🤖")}</div>'
+        f'<div class="desk-role" style="font-size:{role_size};">{ag["role"]}</div>'
+        f'<div class="desk-status status-pill-{status}">{STATUS_LABEL[status]}</div>'
+        f'{typing}'
+        f'{sub_label}'
+        f'</div>'
+    )
 
 
 def office_html(config, status):
